@@ -1,0 +1,45 @@
+<div class="email-body">
+  <div class="body-greeting">
+    <h1>Hello {{userName}},</h1>
+  </div>
+  
+  <div class="body-content">
+    <h2>{{bodyTitle}}</h2>
+    <p>{{bodyText}}</p>
+    
+    <div class="order-details">
+      <table class="order-table">
+        <tr>
+          <td><strong>Order ID:</strong></td>
+          <td>{{orderId}}</td>
+        </tr>
+        <tr>
+          <td><strong>Investment:</strong></td>
+          <td>{{investmentName}}</td>
+        </tr>
+        <tr>
+          <td><strong>Amount:</strong></td>
+          <td>₹{{amount}}</td>
+        </tr>
+        <tr>
+          <td><strong>Units:</strong></td>
+          <td>{{units}}</td>
+        </tr>
+        <tr>
+          <td><strong>Price per Unit:</strong></td>
+          <td>₹{{price}}</td>
+        </tr>
+        <tr>
+          <td><strong>Order Date:</strong></td>
+          <td>{{orderDate}}</td>
+        </tr>
+        {{#if expectedDelivery}}
+        <tr>
+          <td><strong>Expected Delivery:</strong></td>
+          <td>{{expectedDelivery}}</td>
+        </tr>
+        {{/if}}
+      </table>
+    </div>
+  </div>
+</div>

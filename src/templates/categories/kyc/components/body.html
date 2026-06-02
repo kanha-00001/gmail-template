@@ -1,0 +1,25 @@
+<div class="email-body">
+  <div class="body-greeting">
+    <h1>Hello {{userName}},</h1>
+  </div>
+  
+  <div class="body-content">
+    <h2>{{bodyTitle}}</h2>
+    <p>{{bodyText}}</p>
+    
+    {{#if reason}}
+    <div class="reason-box">
+      <strong>Reason:</strong> {{reason}}
+    </div>
+    {{/if}}
+    
+    {{#if requiredDocuments}}
+    <div class="documents-box">
+      <strong>Required Documents:</strong>
+      <ul>
+        <li>{{requiredDocuments}}</li>
+      </ul>
+    </div>
+    {{/if}}
+  </div>
+</div>

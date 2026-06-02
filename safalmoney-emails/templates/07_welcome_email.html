@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+  <title>Welcome to Safal Money | Your SIF Journey Begins</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { background-color:#EAECF4; font-family:Arial,sans-serif; -webkit-font-smoothing:antialiased; }
+    .email-wrapper { max-width:600px; margin:28px auto; background:#ffffff; border-radius:10px; overflow:hidden; box-shadow:0 2px 24px rgba(13,27,62,0.10); }
+
+    /* HEADER */
+    .header-strip { background:linear-gradient(135deg,#0A1628 0%,#0D1B3E 65%,#112354 100%); padding:18px 32px; display:flex; align-items:center; gap:16px; }
+    .header-logo { display:flex; align-items:center; gap:10px; flex:1; }
+    .logo-wordmark .brand-name { font-size:20px; font-weight:900; letter-spacing:1px; color:#F5B800; line-height:1; }
+    .logo-wordmark .brand-sub { font-size:8px; font-weight:700; letter-spacing:3.5px; color:#C9A84C; margin-top:2px; }
+    .header-divider { height:2px; background:linear-gradient(90deg,transparent 0%,#B8820A 25%,#F5B800 50%,#D4920A 75%,transparent 100%); }
+
+    /* STATUS BANNER */
+    .status-banner { background:linear-gradient(135deg,#0D1B3E,#193460); padding:22px 32px 18px; border-bottom:1px solid #EDF0F8; display:flex; align-items:center; gap:14px; }
+    .status-icon { width:46px; height:46px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; background:linear-gradient(135deg,#F5B800,#C97D00); overflow:hidden; }
+    .status-icon img { width:28px; height:28px; }
+    .status-title { font-size:18px; font-weight:800; color:#ffffff; letter-spacing:-0.2px; margin-bottom:3px; }
+    .status-subtitle { font-size:12px; color:#8FA3C8; }
+
+    /* BODY */
+    .body { padding:28px 32px 24px; }
+    .greeting { font-size:14px; font-weight:700; color:#0D1B3E; margin-bottom:5px; }
+    .intro-text { font-size:13.5px; color:#4A5568; line-height:1.75; margin-bottom:24px; padding-bottom:20px; border-bottom:1px dashed #DDE3EE; }
+
+    /* ── SECTION DIVIDERS ── */
+    .section-divider {
+      display:flex; align-items:center; gap:12px;
+      margin:28px 0 20px;
+    }
+    .section-divider-line { flex:1; height:1px; background:linear-gradient(90deg,#DDE3EE,transparent); }
+    .section-divider-line.right { background:linear-gradient(90deg,transparent,#DDE3EE); }
+    .section-divider-label {
+      font-size:9.5px; font-weight:800; color:#8FA3C8;
+      letter-spacing:1.5px; text-transform:uppercase; white-space:nowrap;
+    }
+
+    /* ── SECTION A: CEO MESSAGE ── */
+    .ceo-card {
+      background:linear-gradient(135deg,#0D1B3E,#1A3570);
+      border-radius:10px; padding:24px; margin-bottom:8px;
+      position:relative; overflow:hidden;
+    }
+    .ceo-card::before {
+      content:''; position:absolute; top:-20px; right:-20px;
+      width:100px; height:100px; border-radius:50%;
+      background:rgba(245,184,0,0.06);
+    }
+    .ceo-quote-mark { font-size:48px; color:#F5B800; line-height:1; margin-bottom:4px; opacity:0.6; }
+    .ceo-message-text {
+      font-size:13.5px; color:#C8D8F0; line-height:1.8;
+      font-style:italic; margin-bottom:20px;
+    }
+    .ceo-signature { display:flex; align-items:center; gap:12px; }
+    .ceo-avatar {
+      width:40px; height:40px; border-radius:50%;
+      background:linear-gradient(135deg,#F5B800,#C97D00);
+      display:flex; align-items:center; justify-content:center;
+      font-size:16px; font-weight:900; color:#0D1B3E; flex-shrink:0;
+    }
+    .ceo-name { font-size:13px; font-weight:800; color:#ffffff; }
+    .ceo-title-text { font-size:10.5px; color:#5A7AAA; margin-top:2px; }
+
+    /* ── SECTION B: PROFILE SUMMARY CARD ── */
+    .profile-card { border:1px solid #DDE3EE; border-radius:8px; overflow:hidden; margin-bottom:8px; }
+    .profile-card-header { background:linear-gradient(90deg,#0D1B3E,#1A3570); padding:10px 18px; display:flex; align-items:center; gap:8px; }
+    .card-dot { width:6px; height:6px; background:#F5B800; border-radius:50%; flex-shrink:0; }
+    .profile-card-header span { font-size:10.5px; font-weight:700; color:#C9A84C; letter-spacing:1.2px; text-transform:uppercase; }
+    .profile-table { width:100%; border-collapse:collapse; }
+    .profile-table tr { border-bottom:1px solid #EDF0F8; }
+    .profile-table tr:last-child { border-bottom:none; }
+    .profile-table tr:nth-child(even) { background:#FAFBFF; }
+    .profile-table td { padding:10px 18px; font-size:13px; vertical-align:middle; }
+    .p-label { color:#6B7C9E; font-weight:500; width:42%; }
+    .p-colon { color:#AABACE; width:5%; text-align:center; }
+    .p-value { color:#0D1B3E; font-weight:700; }
+    .p-value.highlight { color:#0D3A8E; }
+    .tag { display:inline-block; background:linear-gradient(90deg,#F5B800,#D4920A); color:#0D1B3E; font-size:9.5px; font-weight:800; padding:2px 7px; border-radius:10px; margin-left:6px; vertical-align:middle; letter-spacing:0.4px; }
+
+    /* ── SECTION C: DASHBOARD VIDEO ── */
+    .video-card {
+      background:linear-gradient(135deg,#F7F9FF,#EEF3FF);
+      border:1.5px solid #C0D0F0; border-radius:10px;
+      padding:20px; margin-bottom:8px; text-align:center;
+    }
+    .video-thumb {
+      background:linear-gradient(135deg,#0D1B3E,#1A3570);
+      border-radius:8px; padding:32px 20px; margin-bottom:14px;
+      position:relative; cursor:pointer;
+    }
+    .play-btn {
+      width:56px; height:56px; background:linear-gradient(135deg,#F5B800,#C97D00);
+      border-radius:50%; display:inline-flex; align-items:center; justify-content:center;
+      margin-bottom:12px;
+    }
+    .play-icon { width:0; height:0; border-top:12px solid transparent; border-bottom:12px solid transparent; border-left:20px solid #0D1B3E; margin-left:4px; }
+    .video-label { font-size:13px; font-weight:800; color:#ffffff; }
+    .video-sublabel { font-size:11px; color:#5A7AAA; margin-top:4px; }
+    .video-desc { font-size:12.5px; color:#4A5568; line-height:1.6; }
+    .video-link { display:inline-block; margin-top:12px; font-size:12px; font-weight:700; color:#1A4FAA; text-decoration:none; }
+
+    /* ── SECTION D: PLATFORM FEATURES GRID ── */
+    .features-grid { margin-bottom:8px; }
+    .features-row { display:flex; gap:12px; margin-bottom:12px; }
+    .feature-tile {
+      flex:1; background:#F7F9FF; border:1px solid #DDE3EE;
+      border-radius:8px; padding:14px 16px;
+    }
+    .feature-icon { width:32px; height:32px; margin-bottom:8px; }
+    .feature-icon img { width:32px; height:32px; }
+    .feature-title { font-size:12px; font-weight:800; color:#0D1B3E; margin-bottom:4px; }
+    .feature-desc { font-size:11px; color:#6B7C9E; line-height:1.5; }
+
+    /* ── SECTION E: RECOMMENDATIONS ── */
+    .reco-card { border:1px solid #DDE3EE; border-radius:8px; overflow:hidden; margin-bottom:8px; }
+    .reco-card-header { background:linear-gradient(90deg,#0D1B3E,#1A3570); padding:10px 18px; display:flex; align-items:center; gap:8px; }
+    .reco-card-header span { font-size:10.5px; font-weight:700; color:#C9A84C; letter-spacing:1.2px; text-transform:uppercase; }
+    .reco-item { display:flex; align-items:center; gap:14px; padding:12px 18px; border-bottom:1px solid #EDF0F8; }
+    .reco-item:last-child { border-bottom:none; }
+    .reco-item:nth-child(even) { background:#FAFBFF; }
+    .reco-badge {
+      flex-shrink:0; width:42px; height:42px; border-radius:8px;
+      background:linear-gradient(135deg,#0D1B3E,#1A3570);
+      display:flex; align-items:center; justify-content:center;
+    }
+    .reco-badge span { font-size:9px; font-weight:900; color:#F5B800; letter-spacing:0.5px; text-align:center; line-height:1.3; }
+    .reco-info { flex:1; }
+    .reco-name { font-size:13px; font-weight:700; color:#0D1B3E; margin-bottom:2px; }
+    .reco-amc { font-size:11px; color:#6B7C9E; }
+    .reco-action { flex-shrink:0; }
+    .reco-btn { display:inline-block; background:linear-gradient(135deg,#F5B800,#C97D00); color:#0D1B3E; font-size:10px; font-weight:800; padding:5px 12px; border-radius:5px; text-decoration:none; }
+
+    /* ── SECTION F: APP DOWNLOAD ── */
+    .app-card {
+      background:linear-gradient(135deg,#0D1B3E,#1A3570);
+      border-radius:10px; padding:20px 24px; margin-bottom:8px;
+      display:flex; align-items:center; gap:20px;
+    }
+    .app-icon { flex-shrink:0; }
+    .app-icon img { width:48px; height:48px; }
+    .app-text { flex:1; }
+    .app-title { font-size:14px; font-weight:800; color:#ffffff; margin-bottom:4px; }
+    .app-desc { font-size:11.5px; color:#5A7AAA; line-height:1.5; margin-bottom:12px; }
+    .app-btns { display:flex; gap:8px; }
+    .app-store-btn {
+      display:inline-block; background:#ffffff;
+      border-radius:6px; padding:6px 14px; text-decoration:none;
+      font-size:11px; font-weight:800; color:#0D1B3E;
+    }
+
+    /* CTA */
+    .cta-wrap { text-align:center; margin-bottom:28px; }
+    .cta-btn { display:inline-block; background:linear-gradient(135deg,#F5B800 0%,#C97D00 100%); color:#0D1B3E; font-size:13.5px; font-weight:800; padding:13px 32px; border-radius:7px; text-decoration:none; letter-spacing:0.2px; }
+
+    /* Info Box */
+    .info-box { border-radius:7px; padding:14px 18px; margin-bottom:22px; border-left:3px solid; }
+    .info-box.gold { background:#FFF9E6; border-color:#F5B800; }
+    .info-box-title { font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.7px; margin-bottom:5px; }
+    .gold .info-box-title { color:#7A5500; }
+    .info-box-text { font-size:12.5px; line-height:1.65; }
+    .gold .info-box-text { color:#5A3E00; }
+
+    /* SUPPORT STRIP */
+    .support-strip { background:#F5F7FC; border-top:1px solid #E0E6F2; padding:0 32px; }
+    .support-strip-inner { display:flex; align-items:stretch; }
+    .support-col { display:flex; align-items:center; gap:12px; padding:18px 0; flex:1; }
+    .support-col + .support-col { border-left:1px solid #DDE3EF; padding-left:24px; margin-left:24px; }
+    .support-icon-wrap { width:36px; height:36px; background:#ffffff; border:1px solid #DDE3EF; border-radius:9px; display:flex; align-items:center; justify-content:center; flex-shrink:0; box-shadow:0 1px 4px rgba(13,27,62,0.06); }
+    .support-icon-wrap img { width:16px; height:16px; }
+    .support-col-label { font-size:9.5px; font-weight:700; color:#8A9BBE; letter-spacing:0.8px; text-transform:uppercase; margin-bottom:3px; }
+    .support-col-value { font-size:12.5px; font-weight:700; color:#0D1B3E; line-height:1.3; }
+    .support-col-value a { color:#1A4FAA; text-decoration:none; }
+
+    .disclaimer { background:#F0F2F8; border-top:1px solid #E0E5EF; padding:16px 32px; }
+    .disclaimer-title { font-size:9.5px; font-weight:800; color:#6B7C9E; letter-spacing:1.2px; text-transform:uppercase; margin-bottom:6px; }
+    .disclaimer-text { font-size:10px; color:#7A8AAE; line-height:1.7; }
+    .footer { background:#0D1B3E; padding:18px 32px 20px; text-align:center; }
+    .footer-brand { font-size:13px; font-weight:900; letter-spacing:3px; color:#F5B800; margin-bottom:10px; }
+    .footer-divider { height:1px; background:linear-gradient(90deg,transparent,#C9A84C 40%,#C9A84C 60%,transparent); margin:10px 0; }
+    .footer-reg { font-size:10px; color:#4A6090; line-height:1.7; margin-bottom:8px; }
+    .footer-links { font-size:10px; margin-bottom:8px; }
+    .footer-links a { color:#5A78AA; text-decoration:none; margin:0 6px; }
+    .footer-copy { font-size:9.5px; color:#2E4070; margin-top:8px; }
+
+    @media (max-width:640px) {
+      .email-wrapper { margin:0; border-radius:0; }
+      .header-strip,.body,.disclaimer,.footer,.support-strip { padding-left:18px; padding-right:18px; }
+      .status-banner { padding-left:18px; padding-right:18px; }
+      .support-strip-inner { flex-direction:column; gap:0; }
+      .support-col + .support-col { border-left:none; border-top:1px solid #DDE3EF; padding-left:0; margin-left:0; }
+      .features-row { flex-direction:column; }
+      .app-card { flex-direction:column; gap:12px; }
+      .app-btns { flex-wrap:wrap; }
+    }
+  </style>
+</head>
+<body>
+<div class="email-wrapper">
+
+  <!-- HEADER -->
+  <div style="background:linear-gradient(135deg,#0A1628 0%,#0D1B3E 65%,#112354 100%);">
+    <div class="header-strip">
+      <div class="header-logo">
+        <img src="../assets/icons/icon-shield.png" width="36" height="36" alt="Safal Money" style="border-radius:50%;"/>
+        <div class="logo-wordmark">
+          <div class="brand-name">SAFAL</div>
+          <div class="brand-sub">MONEY</div>
+        </div>
+      </div>
+    </div>
+    <div class="header-divider"></div>
+  </div>
+
+  <!-- STATUS BANNER -->
+  <div class="status-banner">
+    <div class="status-icon">
+      <img src="../assets/icons/icon-welcome.png" alt="Welcome"/>
+    </div>
+    <div class="status-text">
+      <div class="status-title">Welcome to Safal Money, {{firstName}}!</div>
+      <div class="status-subtitle">India's first dedicated SIF distribution platform — your wealth journey starts now</div>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+    <p class="greeting">Dear {{investorName}},</p>
+    <p class="intro-text">
+      Your KYC is verified and your account is fully active. You now have access to India's most comprehensive Specialised Investment Fund platform — built exclusively for serious HNI investors. We are honoured to have you on board.
+    </p>
+
+    <!-- ══ SECTION A: CEO MESSAGE ══ -->
+    <div class="section-divider">
+      <div class="section-divider-line"></div>
+      <div class="section-divider-label">A Message from Our Founder</div>
+      <div class="section-divider-line right"></div>
+    </div>
+
+    <div class="ceo-card">
+      <div class="ceo-quote-mark">"</div>
+      <p class="ceo-message-text">
+        When we built Safal Money, we had one question in mind: why should institutional-grade investment strategies only be accessible to the top 1%? Specialised Investment Funds change that equation. For the first time, a SEBI-regulated product gives serious investors access to long-short strategies, dynamic multi-asset allocation, and active risk management — with the transparency and protections of a mutual fund. We built this platform to make that access intelligent, guided, and trustworthy. Welcome to the future of investing. Wealth with wisdom — that is what Safal Money stands for.
+      </p>
+      <div class="ceo-signature">
+        <div class="ceo-avatar">P</div>
+        <div>
+          <div class="ceo-name">Praveen Kumar</div>
+          <div class="ceo-title-text">Founder &amp; CEO, Safal Money &nbsp;|&nbsp; Principal Officer (PMLA/FIU-IND)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SECTION B: PROFILE SUMMARY ══ -->
+    <div class="section-divider">
+      <div class="section-divider-line"></div>
+      <div class="section-divider-label">Your Profile Summary</div>
+      <div class="section-divider-line right"></div>
+    </div>
+
+    <div class="profile-card">
+      <div class="profile-card-header">
+        <div class="card-dot"></div>
+        <span>Investor Profile — {{accountId}}</span>
+      </div>
+      <table class="profile-table">
+        <tbody>
+          <tr>
+            <td class="p-label">Investor Name</td>
+            <td class="p-colon">:</td>
+            <td class="p-value">{{investorName}}</td>
+          </tr>
+          <tr>
+            <td class="p-label">PAN</td>
+            <td class="p-colon">:</td>
+            <td class="p-value">{{panNumber}}</td>
+          </tr>
+          <tr>
+            <td class="p-label">Risk Profile</td>
+            <td class="p-colon">:</td>
+            <td class="p-value highlight">{{riskProfile}} <span class="tag">{{riskProfileTag}}</span></td>
+          </tr>
+          <tr>
+            <td class="p-label">SafalScore™</td>
+            <td class="p-colon">:</td>
+            <td class="p-value highlight">{{safalScore}} / 100</td>
+          </tr>
+          <tr>
+            <td class="p-label">Recommended SIF %</td>
+            <td class="p-colon">:</td>
+            <td class="p-value">{{recommendedSifAllocation}}% of investable wealth</td>
+          </tr>
+          <tr>
+            <td class="p-label">Account Status</td>
+            <td class="p-colon">:</td>
+            <td class="p-value">Active <span class="tag">KYC VERIFIED</span></td>
+          </tr>
+          <tr>
+            <td class="p-label">Member Since</td>
+            <td class="p-colon">:</td>
+            <td class="p-value">{{memberSince}}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ══ SECTION C: DASHBOARD WALKTHROUGH ══ -->
+    <div class="section-divider">
+      <div class="section-divider-line"></div>
+      <div class="section-divider-label">Platform Walkthrough</div>
+      <div class="section-divider-line right"></div>
+    </div>
+
+    <div class="video-card">
+      <div class="video-thumb">
+        <div class="play-btn"><div class="play-icon"></div></div>
+        <div class="video-label">Safal Money — Dashboard Walkthrough</div>
+        <div class="video-sublabel">3 min · How to navigate your investment hub</div>
+      </div>
+      <p class="video-desc">
+        Learn how to use the SafalZenith™ allocation engine, browse live SIF funds, track your portfolio in real time, and place your first order — all in under 3 minutes.
+      </p>
+      <a href="{{dashboardVideoLink}}" class="video-link">▶ Watch Walkthrough Video →</a>
+    </div>
+
+    <!-- ══ SECTION D: PLATFORM FEATURES ══ -->
+    <div class="section-divider">
+      <div class="section-divider-line"></div>
+      <div class="section-divider-label">What You Have Access To</div>
+      <div class="section-divider-line right"></div>
+    </div>
+
+    <div class="features-grid">
+      <div class="features-row">
+        <div class="feature-tile">
+          <div class="feature-icon"><img src="../assets/icons/icon-welcome.png" alt="SafalZenith"/></div>
+          <div class="feature-title">SafalZenith™</div>
+          <div class="feature-desc">8-factor AI scoring engine that tells you exactly how much to allocate to SIFs</div>
+        </div>
+        <div class="feature-tile">
+          <div class="feature-icon"><img src="../assets/icons/icon-kyc.png" alt="Live SIFs"/></div>
+          <div class="feature-title">Live SIF Tracker</div>
+          <div class="feature-desc">Real-time NAV, returns since inception, and fund comparison across all AMCs</div>
+        </div>
+      </div>
+      <div class="features-row">
+        <div class="feature-tile">
+          <div class="feature-icon"><img src="../assets/icons/icon-order.png" alt="Research"/></div>
+          <div class="feature-title">Research Hub</div>
+          <div class="feature-desc">Market intelligence, strategy guides, taxation explainers and global comparisons</div>
+        </div>
+        <div class="feature-tile">
+          <div class="feature-icon"><img src="../assets/icons/icon-shield.png" alt="Portfolio"/></div>
+          <div class="feature-title">Portfolio Monitor</div>
+          <div class="feature-desc">XIRR, P&amp;L, asset allocation and SIF-vs-MF performance at a glance</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SECTION E: PERSONALISED RECOMMENDATIONS ══ -->
+      <!-- CTA: First Investment -->
+    <div class="info-box gold">
+      <div class="info-box-title">🚀 Ready to Place Your First Investment?</div>
+      <div class="info-box-text">
+        Based on your SafalScore™ of <strong>{{safalScore}}</strong>, we recommend allocating <strong>{{recommendedSifAllocation}}%</strong> of your investable wealth to SIFs. Start with ₹10,00,000 minimum. Use SafalZenith™ to fine-tune your allocation strategy.
+      </div>
+    </div>
+
+    <div class="cta-wrap">
+      <a href="https://safalmoney.com/live-sifs" class="cta-btn">Place Your First SIF Investment →</a>
+    </div>
+
+    <!-- ══ SECTION F: APP DOWNLOAD ══ -->
+    <div class="section-divider">
+      <div class="section-divider-line"></div>
+      <div class="section-divider-label">Take Safal Money Everywhere</div>
+      <div class="section-divider-line right"></div>
+    </div>
+
+    <div class="app-card">
+      <div class="app-icon">
+        <img src="../assets/icons/icon-app-download.png" alt="App"/>
+      </div>
+      <div class="app-text">
+        <div class="app-title">Download the Safal Money App</div>
+        <div class="app-desc">Track your SIF portfolio, get market alerts, and manage your investments on the go.</div>
+        <div class="app-btns">
+          <a href="{{appStoreLink}}" class="app-store-btn">⬇ App Store</a>
+          <a href="{{playStoreLink}}" class="app-store-btn">⬇ Play Store</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SUPPORT STRIP -->
+  <div class="support-strip">
+    <div class="support-strip-inner">
+      <div class="support-col">
+        <div class="support-icon-wrap"><img src="../assets/icons/icon-email.png" alt="Email"/></div>
+        <div>
+          <div class="support-col-label">Need help?</div>
+          <div class="support-col-value"><a href="mailto:support@safalmoney.com">support@safalmoney.com</a></div>
+        </div>
+      </div>
+      <div class="support-col">
+        <div class="support-icon-wrap"><img src="../assets/icons/icon-shield.png" alt="Website"/></div>
+        <div>
+          <div class="support-col-label">Explore more</div>
+          <div class="support-col-value"><a href="https://safalmoney.com">safalmoney.com</a></div>
+        </div>
+      </div>
+      <div class="support-col">
+        <div class="support-icon-wrap"><img src="../assets/icons/icon-reminder.png" alt="Response time"/></div>
+        <div>
+          <div class="support-col-label">Response time</div>
+          <div class="support-col-value">Within 24 hrs</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DISCLAIMER -->
+  <div class="disclaimer">
+    <div class="disclaimer-title">Disclaimer</div>
+    <p class="disclaimer-text">
+      Mutual Fund investments are subject to market risks. Please read all scheme-related documents carefully before investing. Past performance is not indicative of future returns. SIF investments involve higher risk due to sophisticated strategies including derivatives and short positions. The SafalScore™ and SIF recommendations are based on your self-declared risk profile and are not a guarantee of returns. Minimum investment in SIF is ₹10,00,000. Safal Money is an AMFI-registered Mutual Fund Distributor (ARN: 359394). This is a system-generated email — please do not reply directly.
+    </p>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-brand">SAFAL MONEY</div>
+    <div class="footer-divider"></div>
+    <div class="footer-reg">
+      Safal Money &nbsp;|&nbsp; ARN: 359394<br/>
+      310, Dilkap Chambers, Off Link Rd, Veera Desai Industrial Estate, Andheri West, Mumbai, Maharashtra 400053
+    </div>
+    <div class="footer-links">
+      <a href="https://safalmoney.com/privacy-policy">Privacy Policy</a>
+      <a href="https://safalmoney.com/terms-conditions">Terms &amp; Conditions</a>
+      <a href="https://safalmoney.com/grievance">Grievance Redressal</a>
+      <a href="https://www.sebi.gov.in">SEBI SCORES</a>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-copy">
+      &copy; 2026 Safal Money. All rights reserved. | safalmoney.com<br/>
+      You received this email because you are a registered investor on Safal Money.
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,213 @@
+{
+  "info": {
+    "name": "Gmail HTML Mail Service - Email API",
+    "description": "Test collection for modular email template system",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "12345678"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["health"]
+        },
+        "description": "Check if the email service is running"
+      },
+      "response": []
+    },
+    {
+      "name": "Preview Lumpsum Email",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"investorName\": \"Rajesh Kumar\",\n  \"transactions\": {\n    \"folio\": \"AUM-2026-FL-001234\",\n    \"scheme\": \"AUM Aggressive Growth Fund\",\n    \"schemeTag\": \"SIF\",\n    \"plan\": \"Direct\",\n    \"option\": \"Growth\",\n    \"amount\": \"10,00,000\",\n    \"units\": \"12,345.67\",\n    \"transactionDate\": \"24-Apr-2026\",\n    \"distributor\": \"ABC Investment Solutions\"\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/preview-lumpsum-confirmation",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["preview-lumpsum-confirmation"]
+        },
+        "description": "Preview lumpsum confirmation email HTML (no email sent)"
+      },
+      "response": []
+    },
+    {
+      "name": "Preview Lumpsum Email (Minimal Data)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"investorName\": \"Jane Doe\",\n  \"transactions\": {\n    \"folio\": \"FL-5678\",\n    \"amount\": \"5,00,000\"\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/preview-lumpsum-confirmation",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["preview-lumpsum-confirmation"]
+        },
+        "description": "Preview with minimal data - uses defaults for missing fields"
+      },
+      "response": []
+    },
+    {
+      "name": "Send Lumpsum Confirmation Email",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"to\": \"investor@example.com\",\n  \"subject\": \"Investment Confirmation - AUM Funds\",\n  \"investorName\": \"Rajesh Kumar\",\n  \"transactions\": {\n    \"folio\": \"AUM-2026-FL-001234\",\n    \"scheme\": \"AUM Aggressive Growth Fund\",\n    \"schemeTag\": \"SIF\",\n    \"plan\": \"Direct\",\n    \"option\": \"Growth\",\n    \"amount\": \"10,00,000\",\n    \"units\": \"12,345.67\",\n    \"transactionDate\": \"24-Apr-2026\",\n    \"distributor\": \"ABC Investment Solutions\"\n  },\n  \"support\": {\n    \"email\": \"support@aumfund.com\",\n    \"website\": \"https://aumfunds.com\",\n    \"websiteLabel\": \"aumfunds.com\",\n    \"responseTime\": \"Within 24 Hours\",\n    \"logoUrl\": \"https://firebasestorage.googleapis.com/v0/b/thinking-star-627.appspot.com/o/FIAMImages%2Fgroup_2108.png?alt=media&token=8b8173a9-5b51-490e-8969-42675a52f6a8\"\n  },\n  \"footerLinks\": [\n    {\n      \"url\": \"https://aumfunds.com/privacy-policy\",\n      \"text\": \"Privacy Policy\"\n    },\n    {\n      \"url\": \"https://aumfunds.com/terms-conditions\",\n      \"text\": \"Terms & Conditions\"\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/send-lumpsum-confirmation",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["send-lumpsum-confirmation"]
+        },
+        "description": "Send lumpsum confirmation email to recipient (requires Gmail setup)"
+      },
+      "response": []
+    },
+    {
+      "name": "Send Custom HTML Email",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"to\": \"recipient@example.com\",\n  \"subject\": \"My Custom Email\",\n  \"html\": \"<html><body><h1>Hello!</h1><p>This is a custom HTML email.</p></body></html>\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/send-email",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["send-email"]
+        },
+        "description": "Send any custom HTML email"
+      },
+      "response": []
+    },
+    {
+      "name": "Send Lumpsum Email (Minimal)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"to\": \"test@example.com\",\n  \"investorName\": \"John Doe\",\n  \"transactions\": {\n    \"folio\": \"FL-9999\",\n    \"amount\": \"2,50,000\"\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/send-lumpsum-confirmation",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["send-lumpsum-confirmation"]
+        },
+        "description": "Send lumpsum email with minimal required data"
+      },
+      "response": []
+    },
+    {
+      "name": "Preview with Custom Branding",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"investorName\": \"Custom Brand Test\",\n  \"brandName\": \"Your Company\",\n  \"logoUrl\": \"https://your-logo-url.com/logo.png\",\n  \"tagline\": \"Your Custom Tagline\",\n  \"successTitle\": \"Investment Successfully Processed\",\n  \"successSubtitle\": \"Your funds have been invested\",\n  \"transactions\": {\n    \"folio\": \"CUSTOM-001\",\n    \"scheme\": \"Custom Scheme\",\n    \"amount\": \"5,00,000\"\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/preview-lumpsum-confirmation",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["preview-lumpsum-confirmation"]
+        },
+        "description": "Preview email with custom branding - override defaults"
+      },
+      "response": []
+    },
+    {
+      "name": "Preview with All Fields",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"investorName\": \"Priya Sharma\",\n  \"emailTitle\": \"Investment Confirmation – AUM Funds\",\n  \"successTitle\": \"Investment Request Received\",\n  \"successSubtitle\": \"Your lumpsum investment is being processed\",\n  \"introText\": \"Greetings from <strong>AUM Funds!</strong><br><br>This is to inform you that your investment request has been received and is currently being processed.\",\n  \"transactions\": {\n    \"folio\": \"AUM-2026-FL-005555\",\n    \"scheme\": \"AUM Balanced Fund\",\n    \"schemeTag\": \"SIF\",\n    \"plan\": \"Direct\",\n    \"option\": \"Growth\",\n    \"amount\": \"25,00,000\",\n    \"units\": \"50,000\",\n    \"transactionDate\": \"24-Apr-2026\",\n    \"distributor\": \"Premium Wealth Advisors\"\n  },\n  \"infoBoxTitle\": \"📋 What happens next?\",\n  \"infoBoxText\": \"Your investment is being processed. Unit allotment will be completed within <strong>1–2 business days</strong> at the applicable NAV.\",\n  \"ctaUrl\": \"https://aumfunds.com/dashboard\",\n  \"ctaText\": \"View Your Portfolio\",\n  \"disclaimerTitle\": \"Disclaimer\",\n  \"disclaimerText\": \"Mutual Fund investments are subject to market risks...\",\n  \"brandName\": \"AUM FUNDS\",\n  \"footerReg\": \"AMFI Registered Mutual Fund Distributor | ARN: 123456<br>Registered & Corporate Office: Mumbai, India\",\n  \"footerCopy\": \"© 2026 AUM Funds. All rights reserved.\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/preview-lumpsum-confirmation",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["preview-lumpsum-confirmation"]
+        },
+        "description": "Preview with all possible fields customized"
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "recipient_email",
+      "value": "test@example.com",
+      "type": "string"
+    }
+  ]
+}

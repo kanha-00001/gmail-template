@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+  <title>KYC Documents Required | Safal Money</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { background-color:#EAECF4; font-family:Arial,sans-serif; -webkit-font-smoothing:antialiased; }
+    .email-wrapper { max-width:600px; margin:28px auto; background:#ffffff; border-radius:10px; overflow:hidden; box-shadow:0 2px 24px rgba(13,27,62,0.10); }
+
+    /* HEADER */
+    .header-strip { background:linear-gradient(135deg,#0A1628 0%,#0D1B3E 65%,#112354 100%); padding:18px 32px; display:flex; align-items:center; gap:16px; }
+    .header-logo { display:flex; align-items:center; gap:10px; flex:1; }
+    .logo-wordmark .brand-name { font-size:20px; font-weight:900; letter-spacing:1px; color:#F5B800; line-height:1; }
+    .logo-wordmark .brand-sub { font-size:8px; font-weight:700; letter-spacing:3.5px; color:#C9A84C; margin-top:2px; }
+    .header-divider { height:2px; background:linear-gradient(90deg,transparent 0%,#B8820A 25%,#F5B800 50%,#D4920A 75%,transparent 100%); }
+
+    /* STATUS BANNER */
+    .status-banner { background:linear-gradient(135deg,#2A1A00,#3D2800); padding:22px 32px 18px; border-bottom:1px solid #EDF0F8; display:flex; align-items:center; gap:14px; }
+    .status-icon { width:46px; height:46px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; background:linear-gradient(135deg,#D4920A,#8A5D00); overflow:hidden; }
+    .status-icon img { width:28px; height:28px; }
+    .status-title { font-size:18px; font-weight:800; color:#ffffff; letter-spacing:-0.2px; margin-bottom:3px; }
+    .status-subtitle { font-size:12px; color:#C9A870; }
+
+    /* BODY */
+    .body { padding:28px 32px 24px; }
+    .greeting { font-size:14px; font-weight:700; color:#0D1B3E; margin-bottom:5px; }
+    .intro-text { font-size:13.5px; color:#4A5568; line-height:1.75; margin-bottom:24px; padding-bottom:20px; border-bottom:1px dashed #DDE3EE; }
+
+    /* ══ KYC CATEGORY TILES ══ */
+
+    /* Tile 1: Document Checklist Card */
+    .doc-checklist { border:1px solid #DDE3EE; border-radius:8px; overflow:hidden; margin-bottom:22px; }
+    .doc-checklist-header { background:linear-gradient(90deg,#0D1B3E,#1A3570); padding:10px 18px; display:flex; align-items:center; gap:8px; }
+    .card-dot { width:6px; height:6px; background:#F5B800; border-radius:50%; flex-shrink:0; }
+    .doc-checklist-header span { font-size:10.5px; font-weight:700; color:#C9A84C; letter-spacing:1.2px; text-transform:uppercase; }
+    .doc-item { display:flex; align-items:center; gap:14px; padding:13px 18px; border-bottom:1px solid #EDF0F8; }
+    .doc-item:last-child { border-bottom:none; }
+    .doc-item:nth-child(even) { background:#FAFBFF; }
+    .doc-icon { width:40px; height:40px; flex-shrink:0; }
+    .doc-icon img { width:40px; height:40px; border-radius:6px; }
+    .doc-info { flex:1; }
+    .doc-name { font-size:13px; font-weight:700; color:#0D1B3E; margin-bottom:2px; }
+    .doc-desc { font-size:11.5px; color:#6B7C9E; line-height:1.4; }
+    .doc-status { flex-shrink:0; }
+    .status-pill {
+      display:inline-flex; align-items:center; gap:5px;
+      padding:4px 10px; border-radius:20px; font-size:10px; font-weight:800; letter-spacing:0.3px;
+    }
+    .status-pill img { width:12px; height:12px; }
+    .status-pill.required { background:#FFF0E6; color:#C05A00; border:1px solid #F5C080; }
+    .status-pill.uploaded { background:#EAF9F0; color:#0B6E46; border:1px solid #82D4A8; }
+    .status-pill.pending { background:#FFF9E6; color:#7A5500; border:1px solid #F5D080; }
+
+    /* Tile 2: KYC Status Timeline */
+    .kyc-timeline { background:#F7F9FF; border:1px solid #DDE3EE; border-radius:8px; padding:20px 22px; margin-bottom:22px; }
+    .kyc-timeline-title { font-size:10.5px; font-weight:800; color:#5A6E94; letter-spacing:1.2px; text-transform:uppercase; margin-bottom:16px; }
+    .timeline-item { display:flex; align-items:flex-start; gap:14px; margin-bottom:14px; }
+    .timeline-item:last-child { margin-bottom:0; }
+    .timeline-left { display:flex; flex-direction:column; align-items:center; flex-shrink:0; }
+    .timeline-dot { width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; }
+    .timeline-dot img { width:18px; height:18px; }
+    .timeline-dot.done { background:linear-gradient(135deg,#0F7A5E,#065040); }
+    .timeline-dot.active { background:linear-gradient(135deg,#F5B800,#C97D00); }
+    .timeline-dot.upcoming { background:#DDE3EE; }
+    .timeline-line { width:2px; flex:1; min-height:16px; background:#DDE3EE; margin:3px 0; }
+    .timeline-content { padding-top:6px; }
+    .timeline-label { font-size:12.5px; font-weight:700; color:#0D1B3E; }
+    .timeline-label.active-label { color:#7A5500; }
+    .timeline-label.upcoming-label { color:#8FA3C8; }
+    .timeline-sub { font-size:11px; color:#8FA3C8; margin-top:2px; }
+
+    /* Tile 3: Info Box */
+    .info-box { border-radius:7px; padding:14px 18px; margin-bottom:22px; border-left:3px solid; }
+    .info-box.gold { background:#FFF9E6; border-color:#F5B800; }
+    .info-box.blue { background:#EFF4FF; border-color:#3A6FCC; }
+    .info-box-title { font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.7px; margin-bottom:5px; }
+    .gold .info-box-title { color:#7A5500; }
+    .blue .info-box-title { color:#1A3A7A; }
+    .info-box-text { font-size:12.5px; line-height:1.65; }
+    .gold .info-box-text { color:#5A3E00; }
+    .blue .info-box-text { color:#1A3060; }
+
+    /* CTA */
+    .cta-wrap { text-align:center; margin-bottom:28px; }
+    .cta-btn { display:inline-block; background:linear-gradient(135deg,#F5B800 0%,#C97D00 100%); color:#0D1B3E; font-size:13.5px; font-weight:800; padding:13px 32px; border-radius:7px; text-decoration:none; letter-spacing:0.2px; }
+
+    /* SUPPORT STRIP */
+    .support-strip { background:#F5F7FC; border-top:1px solid #E0E6F2; padding:0 32px; }
+    .support-strip-inner { display:flex; align-items:stretch; }
+    .support-col { display:flex; align-items:center; gap:12px; padding:18px 0; flex:1; }
+    .support-col + .support-col { border-left:1px solid #DDE3EF; padding-left:24px; margin-left:24px; }
+    .support-icon-wrap { width:36px; height:36px; background:#ffffff; border:1px solid #DDE3EF; border-radius:9px; display:flex; align-items:center; justify-content:center; flex-shrink:0; box-shadow:0 1px 4px rgba(13,27,62,0.06); }
+    .support-icon-wrap img { width:16px; height:16px; }
+    .support-col-label { font-size:9.5px; font-weight:700; color:#8A9BBE; letter-spacing:0.8px; text-transform:uppercase; margin-bottom:3px; }
+    .support-col-value { font-size:12.5px; font-weight:700; color:#0D1B3E; line-height:1.3; }
+    .support-col-value a { color:#1A4FAA; text-decoration:none; }
+
+    .disclaimer { background:#F0F2F8; border-top:1px solid #E0E5EF; padding:16px 32px; }
+    .disclaimer-title { font-size:9.5px; font-weight:800; color:#6B7C9E; letter-spacing:1.2px; text-transform:uppercase; margin-bottom:6px; }
+    .disclaimer-text { font-size:10px; color:#7A8AAE; line-height:1.7; }
+
+    .footer { background:#0D1B3E; padding:18px 32px 20px; text-align:center; }
+    .footer-brand { font-size:13px; font-weight:900; letter-spacing:3px; color:#F5B800; margin-bottom:10px; }
+    .footer-divider { height:1px; background:linear-gradient(90deg,transparent,#C9A84C 40%,#C9A84C 60%,transparent); margin:10px 0; }
+    .footer-reg { font-size:10px; color:#4A6090; line-height:1.7; margin-bottom:8px; }
+    .footer-links { font-size:10px; margin-bottom:8px; }
+    .footer-links a { color:#5A78AA; text-decoration:none; margin:0 6px; }
+    .footer-copy { font-size:9.5px; color:#2E4070; margin-top:8px; }
+
+    .status-icon, .timeline-dot, .support-icon-wrap {
+      text-align:center; font-size:0;
+    }
+    .status-icon { line-height:46px; }
+    .timeline-dot { line-height:32px; }
+    .support-icon-wrap { line-height:36px; }
+    .status-icon img, .timeline-dot img, .support-icon-wrap img {
+      display:inline-block; vertical-align:middle; margin:0 auto;
+    }
+
+    @media (max-width:640px) {
+      .email-wrapper { margin:0; border-radius:0; }
+      .header-strip,.body,.disclaimer,.footer,.support-strip { padding-left:18px; padding-right:18px; }
+      .status-banner { padding-left:18px; padding-right:18px; }
+      .support-strip-inner { flex-direction:column; gap:0; }
+      .support-col + .support-col { border-left:none; border-top:1px solid #DDE3EF; padding-left:0; margin-left:0; }
+    }
+  </style>
+</head>
+<body>
+<div class="email-wrapper">
+
+  <!-- HEADER -->
+  <div style="background:linear-gradient(135deg,#0A1628 0%,#0D1B3E 65%,#112354 100%);">
+    <div class="header-strip">
+      <div class="header-logo">
+        <img src="../assets/icons/icon-shield.png" width="36" height="36" alt="Safal Money" style="border-radius:50%;"/>
+        <div class="logo-wordmark">
+          <div class="brand-name">SAFAL</div>
+          <div class="brand-sub">MONEY</div>
+        </div>
+      </div>
+    </div>
+    <div class="header-divider"></div>
+  </div>
+
+  <!-- STATUS BANNER -->
+  <div class="status-banner">
+    <div class="status-icon">
+      <img src="../assets/icons/icon-kyc-pending.png" alt="KYC Pending"/>
+    </div>
+    <div class="status-text">
+      <div class="status-title">KYC Documents Required</div>
+      <div class="status-subtitle">Please upload the listed documents to proceed</div>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+    <p class="greeting">Dear {{investorName}},</p>
+    <p class="intro-text">
+      Your email has been verified. To activate your investment account and begin investing in Specialised Investment Funds, we need to complete your KYC as per SEBI and PMLA requirements. Please upload the following documents at your earliest convenience.
+    </p>
+
+    <!-- Tile 1: Document Checklist Card -->
+    <div class="doc-checklist">
+      <div class="doc-checklist-header">
+        <div class="card-dot"></div>
+        <span>KYC Document Checklist</span>
+      </div>
+
+      <div class="doc-item">
+        <div class="doc-icon"><img src="../assets/icons/icon-doc-pan.png" alt="PAN Card"/></div>
+        <div class="doc-info">
+          <div class="doc-name">PAN Card</div>
+          <div class="doc-desc">Clear copy of your PAN card (JPEG, PNG or PDF, max 5MB)</div>
+        </div>
+        <div class="doc-status"><span class="status-pill required">Required</span></div>
+      </div>
+
+      <div class="doc-item">
+        <div class="doc-icon"><img src="../assets/icons/icon-doc-aadhar.png" alt="Aadhaar"/></div>
+        <div class="doc-info">
+          <div class="doc-name">Aadhaar Card</div>
+          <div class="doc-desc">Front &amp; back of Aadhaar card or e-Aadhaar (masked last 8 digits acceptable)</div>
+        </div>
+        <div class="doc-status"><span class="status-pill required">Required</span></div>
+      </div>
+
+      <div class="doc-item">
+        <div class="doc-icon"><img src="../assets/icons/icon-doc-bank.png" alt="Bank Proof"/></div>
+        <div class="doc-info">
+          <div class="doc-name">Bank Account Proof</div>
+          <div class="doc-desc">Cancelled cheque, bank statement (last 3 months) or passbook front page</div>
+        </div>
+        <div class="doc-status"><span class="status-pill required">Required</span></div>
+      </div>
+
+      <div class="doc-item">
+        <div class="doc-icon"><img src="../assets/icons/icon-doc-photo.png" alt="Photograph"/></div>
+        <div class="doc-info">
+          <div class="doc-name">Passport-size Photograph</div>
+          <div class="doc-desc">Recent colour photograph, plain background (JPEG or PNG, max 2MB)</div>
+        </div>
+        <div class="doc-status"><span class="status-pill required">Required</span></div>
+      </div>
+    </div>
+
+    <!-- Tile 2: KYC Status Timeline -->
+    <div class="kyc-timeline">
+      <div class="kyc-timeline-title">KYC Verification Stages</div>
+
+      <div class="timeline-item">
+        <div class="timeline-left">
+          <div class="timeline-dot done"><img src="../assets/icons/icon-check-circle.png" alt="Done"/></div>
+          <div class="timeline-line"></div>
+        </div>
+        <div class="timeline-content">
+          <div class="timeline-label">Account &amp; Email Verified</div>
+          <div class="timeline-sub">Completed · {{verifiedDate}}</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-left">
+          <div class="timeline-dot active"><img src="../assets/icons/icon-kyc-pending.png" alt="Active"/></div>
+          <div class="timeline-line"></div>
+        </div>
+        <div class="timeline-content">
+          <div class="timeline-label active-label">Document Upload &amp; KYC</div>
+          <div class="timeline-sub">In Progress · Action Required</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-left">
+          <div class="timeline-dot upcoming"><img src="../assets/icons/icon-kyc-done.png" alt="Upcoming"/></div>
+          <div class="timeline-line"></div>
+        </div>
+        <div class="timeline-content">
+          <div class="timeline-label upcoming-label">KYC Approved</div>
+          <div class="timeline-sub">Pending · Via CKYC / Cybrilla Gateway</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-left">
+          <div class="timeline-dot upcoming"><img src="../assets/icons/icon-order.png" alt="Invest"/></div>
+        </div>
+        <div class="timeline-content">
+          <div class="timeline-label upcoming-label">Ready to Invest in SIFs</div>
+          <div class="timeline-sub">Pending · Min. ₹10,00,000</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tile 3: Info Boxes -->
+    <div class="info-box gold">
+      <div class="info-box-title">📋 Cybrilla eKYC Option</div>
+      <div class="info-box-text">
+        You can complete your KYC digitally using Aadhaar-based eKYC via our Cybrilla-powered gateway — no physical documents needed. Click the button below and follow the guided process. Most investors complete it in under 5 minutes.
+      </div>
+    </div>
+
+    <div class="info-box blue">
+      <div class="info-box-title">🔒 Your Data is Safe</div>
+      <div class="info-box-text">
+        All documents are encrypted and stored on AWS Mumbai servers in compliance with SEBI CSCRF guidelines. Your data never leaves India. We are AMFI-registered and adhere to all PMLA/FIU-IND compliance requirements.
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-wrap">
+      <a href="https://safalmoney.com/kyc" class="cta-btn">Complete KYC Now →</a>
+    </div>
+  </div>
+
+  <!-- SUPPORT STRIP -->
+  <div class="support-strip">
+    <div class="support-strip-inner">
+      <div class="support-col">
+        <div class="support-icon-wrap"><img src="../assets/icons/icon-email.png" alt="Email"/></div>
+        <div>
+          <div class="support-col-label">Need help?</div>
+          <div class="support-col-value"><a href="mailto:support@safalmoney.com">support@safalmoney.com</a></div>
+        </div>
+      </div>
+      <div class="support-col">
+        <div class="support-icon-wrap"><img src="../assets/icons/icon-shield.png" alt="Website"/></div>
+        <div>
+          <div class="support-col-label">Explore more</div>
+          <div class="support-col-value"><a href="https://safalmoney.com">safalmoney.com</a></div>
+        </div>
+      </div>
+      <div class="support-col">
+        <div class="support-icon-wrap"><img src="../assets/icons/icon-reminder.png" alt="Response time"/></div>
+        <div>
+          <div class="support-col-label">Response time</div>
+          <div class="support-col-value">Within 24 hrs</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DISCLAIMER -->
+  <div class="disclaimer">
+    <div class="disclaimer-title">Disclaimer</div>
+    <p class="disclaimer-text">
+      KYC is mandatory as per SEBI Circular No. SEBI/HO/MIRSD/MIRSD-PoD-1/P/CIR/2023/37. Safal Money collects and processes KYC documents solely for investor verification and regulatory compliance. Documents are processed through Cybrilla Technologies Pvt. Ltd., an authorised KRA-registered intermediary. This is a system-generated email — please do not reply directly.
+    </p>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-brand">SAFAL MONEY</div>
+    <div class="footer-divider"></div>
+    <div class="footer-reg">
+      Safal Money &nbsp;|&nbsp; ARN: 359394<br/>
+      310, Dilkap Chambers, Off Link Rd, Veera Desai Industrial Estate, Andheri West, Mumbai, Maharashtra 400053
+    </div>
+    <div class="footer-links">
+      <a href="https://safalmoney.com/privacy-policy">Privacy Policy</a>
+      <a href="https://safalmoney.com/terms-conditions">Terms &amp; Conditions</a>
+      <a href="https://safalmoney.com/grievance">Grievance Redressal</a>
+      <a href="https://www.sebi.gov.in">SEBI SCORES</a>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-copy">
+      &copy; 2026 Safal Money. All rights reserved. | safalmoney.com<br/>
+      You received this email because you are a registered investor on Safal Money.
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

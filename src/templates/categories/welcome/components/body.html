@@ -1,0 +1,21 @@
+<div class="email-body">
+  <div class="body-greeting">
+    <h1>Hello {{userName}},</h1>
+  </div>
+  
+  <div class="body-content">
+    <h2>{{bodyTitle}}</h2>
+    <p>{{bodyText}}</p>
+    {{#if investmentOptions}}
+    <div class="features-list">
+      <strong>What you can do:</strong>
+      <ul>
+        <li>{{investmentOptions}}</li>
+        <li>24/7 account access</li>
+        <li>Real-time portfolio tracking</li>
+        <li>Expert financial insights</li>
+      </ul>
+    </div>
+    {{/if}}
+  </div>
+</div>

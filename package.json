@@ -1,0 +1,15 @@
+{
+  "name": "gmail-html-mail-service",
+  "version": "1.0.0",
+  "description": "Node.js service to send HTML emails using Gmail and Nodemailer",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "nodemailer": "^6.9.14"
+  }
+}

@@ -1,0 +1,574 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+  <title>Investment Confirmation – AUM Funds</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: #EEF1F7;
+      font-family: 'Inter', Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .email-wrapper {
+      max-width: 620px;
+      margin: 32px auto;
+      background: #ffffff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 32px rgba(13, 27, 62, 0.12);
+    }
+
+    /* ── HEADER ── */
+    .header {
+      background: linear-gradient(135deg, #0A1628 0%, #0D1B3E 60%, #112354 100%);
+      padding: 32px 40px 24px;
+      text-align: center;
+      position: relative;
+    }
+    .header::after {
+      content: '';
+      display: block;
+      height: 3px;
+      background: linear-gradient(90deg, #B8820A 0%, #F5B800 40%, #FFD84D 70%, #D4920A 100%);
+      margin-top: 24px;
+    }
+
+    .logo-container {
+      display: block;
+      text-align: center;
+      width: 100%;
+    }
+    .logo-container img {
+      margin: 0 auto 16px;
+      display: block;
+    }
+
+    .logo-text {
+      font-size: 36px;
+      font-weight: 900;
+      color: #C9A84C;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+      line-height: 1;
+    }
+
+    .logo-funds {
+      font-size: 13px;
+      font-weight: 700;
+      color: #C9A84C;
+      letter-spacing: 4px;
+      margin-bottom: 12px;
+    }
+
+    .logo-tagline {
+      color: #C9A84C;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
+
+    /* ── GOLD BADGE ── */
+    .success-badge {
+      background: linear-gradient(135deg, #0D1B3E, #1A3A6B);
+      padding: 24px 40px 20px;
+      text-align: center;
+      border-bottom: 1px solid #E8ECF5;
+    }
+    .badge-icon {
+      width: 56px;
+      height: 56px;
+      background: linear-gradient(135deg, #F5B800, #D4920A);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .badge-icon svg { width: 28px; height: 28px; }
+
+    .success-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.3px;
+      margin-bottom: 6px;
+    }
+    .success-subtitle {
+      font-size: 13px;
+      color: #8FA3C8;
+      font-weight: 400;
+    }
+
+    /* ── BODY ── */
+    .body {
+      padding: 36px 40px 28px;
+      background: #ffffff;
+    }
+
+    .greeting {
+      font-size: 15px;
+      color: #0D1B3E;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .intro-text {
+      font-size: 14px;
+      color: #4A5568;
+      line-height: 1.7;
+      margin-bottom: 28px;
+      padding-bottom: 24px;
+      border-bottom: 1px dashed #E2E8F0;
+    }
+
+    /* ── TRANSACTION CARD ── */
+    .txn-card {
+      background: linear-gradient(135deg, #F7F9FF 0%, #EEF3FF 100%);
+      border: 1px solid #D1DCF8;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+
+    .txn-card-header {
+      background: linear-gradient(90deg, #0D1B3E, #1A3A6B);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .txn-card-header-dot {
+      width: 8px; height: 8px;
+      background: #F5B800;
+      border-radius: 50%;
+    }
+    .txn-card-header span {
+      font-size: 12px;
+      font-weight: 600;
+      color: #C9A84C;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    .txn-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .txn-table tr {
+      border-bottom: 1px solid #E2E8F2;
+      transition: background 0.2s;
+    }
+    .txn-table tr:last-child { border-bottom: none; }
+    .txn-table tr:nth-child(even) { background: rgba(255,255,255,0.7); }
+    .txn-table tr:nth-child(odd)  { background: rgba(238,243,255,0.4); }
+
+    .txn-table td {
+      padding: 13px 20px;
+      font-size: 13.5px;
+      vertical-align: middle;
+    }
+
+    .txn-label {
+      color: #6B7C9E;
+      font-weight: 500;
+      width: 44%;
+    }
+
+    .txn-colon {
+      color: #9BAAC0;
+      width: 4%;
+      text-align: center;
+    }
+
+    .txn-value {
+      color: #0D1B3E;
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .txn-value.amount {
+      color: #1A3A6B;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .txn-value .tag {
+      display: inline-block;
+      background: linear-gradient(90deg, #F5B800, #D4920A);
+      color: #0D1B3E;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 12px;
+      margin-left: 8px;
+      vertical-align: middle;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── INFO BOX ── */
+    .info-box {
+      background: linear-gradient(135deg, #FFF9E6, #FFF3CC);
+      border: 1px solid #F5B800;
+      border-left: 4px solid #F5B800;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 28px;
+    }
+    .info-box-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #8A6400;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 6px;
+    }
+    .info-box-text {
+      font-size: 13px;
+      color: #5A4800;
+      line-height: 1.6;
+    }
+
+    /* ── CTA BUTTON ── */
+    .cta-wrap {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .cta-btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #F5B800 0%, #D4920A 100%);
+      color: #0D1B3E;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 14px 36px;
+      border-radius: 8px;
+      text-decoration: none;
+      letter-spacing: 0.3px;
+      box-shadow: 0 4px 14px rgba(212, 146, 10, 0.35);
+    }
+
+    /* ── SUPPORT ── */
+    .support-strip {
+      background: #F7F9FF;
+      border-top: 1px solid #E8ECF5;
+      border-bottom: 1px solid #E8ECF5;
+      padding: 24px 40px;
+    }
+    .support-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .support-table td {
+      padding: 12px 0;
+      border-bottom: 1px solid #E8ECF5;
+    }
+    .support-table tr:last-child td {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .support-icon-cell {
+      width: 40px;
+      padding-right: 16px;
+      text-align: center;
+    }
+    .support-icon-box {
+      width: 36px;
+      height: 36px;
+      background: #0D1B3E;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: #F5B800;
+    }
+    .support-icon-box img {
+      max-width: 100%;
+      max-height: 100%;
+      display: block;
+    }
+    .support-text-cell {
+      vertical-align: top;
+    }
+    .support-label {
+      font-size: 11px;
+      color: #8FA3C8;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      display: block;
+      margin-bottom: 3px;
+    }
+    .support-value {
+      font-size: 13px;
+      color: #0D1B3E;
+      font-weight: 600;
+    }
+    .support-value a { color: #0D1B3E; text-decoration: none; }
+
+    /* ── DISCLAIMER ── */
+    .disclaimer {
+      padding: 24px 40px;
+      background: #ffffff;
+    }
+    .disclaimer-title {
+      font-size: 10px;
+      font-weight: 700;
+      color: #9BAAC0;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .disclaimer-title::before, .disclaimer-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #E2E8F0;
+    }
+    .disclaimer-text {
+      font-size: 10.5px;
+      color: #9BAAC0;
+      line-height: 1.7;
+      text-align: justify;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: linear-gradient(135deg, #0A1628 0%, #0D1B3E 100%);
+      padding: 24px 40px;
+      text-align: center;
+    }
+    .footer-brand {
+      font-size: 13px;
+      font-weight: 700;
+      color: #C9A84C;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+    .footer-reg {
+      font-size: 10.5px;
+      color: #4A5E88;
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+    .footer-links {
+      font-size: 11px;
+    }
+    .footer-links a {
+      color: #6B88B8;
+      text-decoration: none;
+      margin: 0 8px;
+    }
+    .footer-copy {
+      font-size: 10px;
+      color: #3A4E70;
+      margin-top: 12px;
+    }
+    .divider-gold {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #C9A84C, transparent);
+      margin: 14px 0;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media screen and (max-width: 640px) {
+      .email-wrapper { margin: 0; border-radius: 0; }
+      .header, .body, .disclaimer, .footer { padding-left: 20px; padding-right: 20px; }
+      .success-badge { padding-left: 20px; padding-right: 20px; }
+      .support-strip { padding: 16px 20px; flex-direction: column; }
+      .support-item { width: 100%; }
+      .txn-table td { padding: 11px 14px; font-size: 12.5px; }
+      .success-title { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="email-wrapper">
+
+  <!-- ═══ HEADER ═══ -->
+  <div class="header">
+    <div class="logo-container">
+      <img src="https://firebasestorage.googleapis.com/v0/b/thinking-star-627.appspot.com/o/FIAMImages%2Fgroup_2108.png?alt=media&token=8b8173a9-5b51-490e-8969-42675a52f6a8" alt="AUM Funds Logo" style="max-width: 200px; height: auto; display: block; margin: 0 auto 16px;">
+      <div class="logo-tagline" style="color: #C9A84C; font-size: 11px; font-weight: 500; letter-spacing: 1.8px; text-transform: uppercase; opacity: 0.9;">SIF to MF — Precision, not guesswork</div>
+    </div>
+  </div>
+
+  <!-- ═══ SUCCESS BADGE ═══ -->
+  <div class="success-badge">
+    <div>
+      <div class="badge-icon" style="display:inline-flex; margin-bottom:12px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#0D1B3E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="28" height="28">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+      </div>
+    </div>
+    <div class="success-title">Investment Request Received</div>
+    <div class="success-subtitle">Your lumpsum investment is being processed</div>
+  </div>
+
+  <!-- ═══ BODY ═══ -->
+  <div class="body">
+
+    <p class="greeting">Dear ##investorName,</p>
+    <p class="intro-text">
+      Greetings from <strong>AUM Funds!</strong><br><br>
+      This is to inform you that your investment request has been received and is currently being
+      processed as per the following details. A detailed and updated statement of your account shall
+      be sent to your registered email ID after successful processing.
+    </p>
+
+    <!-- Transaction Details Card -->
+    <div class="txn-card">
+      <div class="txn-card-header">
+        <div class="txn-card-header-dot"></div>
+        <span>Transaction Details</span>
+      </div>
+
+      <table class="txn-table">
+        <tbody>
+          <tr>
+            <td class="txn-label">Folio No.</td>
+            <td class="txn-colon">:</td>
+            <td class="txn-value">##folio</td>
+          </tr>
+          <tr>
+            <td class="txn-label">Scheme</td>
+            <td class="txn-colon">:</td>
+            <td class="txn-value">##sch <span class="tag">SIF</span></td>
+          </tr>
+          <tr>
+            <td class="txn-label">Plan</td>
+            <td class="txn-colon">:</td>
+            <td class="txn-value">##pln</td>
+          </tr>
+          <tr>
+            <td class="txn-label">Option</td>
+            <td class="txn-colon">:</td>
+            <td class="txn-value">##opt</td>
+          </tr>
+          <tr>
+            <td class="txn-label">Amount (₹) / Units</td>
+            <td class="txn-colon">:</td>
+            <td class="txn-value amount">₹ ##amount &nbsp;/&nbsp; ##uts Units</td>
+          </tr>
+          <tr>
+            <td class="txn-label">Transaction Date</td>
+            <td class="txn-colon">:</td>
+            <td class="txn-value">##trdate</td>
+          </tr>
+          <tr>
+            <td class="txn-label">Distributor</td>
+            <td class="txn-colon">:</td>
+            <td class="txn-value">##dbr</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Info Box -->
+    <div class="info-box">
+      <div class="info-box-title">📋 What happens next?</div>
+      <div class="info-box-text">
+        Your investment is being processed. Unit allotment will be completed within <strong>1–2 business days</strong>
+        at the applicable NAV. A confirmation with unit allocation details will be sent to your registered
+        email address once processing is complete.
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-wrap">
+      <a href="https://aumfunds.com/dashboard" class="cta-btn">
+        View Your Portfolio &rarr;
+      </a>
+    </div>
+
+  </div>
+
+  <!-- ═══ SUPPORT STRIP ═══ -->
+  <div class="support-strip">
+    <table class="support-table">
+      <tr>
+        <td class="support-icon-cell">
+          <div class="support-icon-box"><img src="https://firebasestorage.googleapis.com/v0/b/thinking-star-627.appspot.com/o/FIAMImages%2Fgroup_2108.png?alt=media&token=8b8173a9-5b51-490e-8969-42675a52f6a8" alt="AUM" style="width: 24px; height: 24px; object-fit: contain;"></div>
+        </td>
+        <td class="support-text-cell">
+          <span class="support-label">Email Us</span>
+          <div class="support-value"><a href="mailto:support@aumfund.com">support@aumfund.com</a></div>
+        </td>
+      </tr>
+      <tr>
+        <td class="support-icon-cell">
+          <div class="support-icon-box"><img src="https://firebasestorage.googleapis.com/v0/b/thinking-star-627.appspot.com/o/FIAMImages%2Fgroup_2108.png?alt=media&token=8b8173a9-5b51-490e-8969-42675a52f6a8" alt="AUM" style="width: 24px; height: 24px; object-fit: contain;"></div>
+        </td>
+        <td class="support-text-cell">
+          <span class="support-label">Visit Us</span>
+          <div class="support-value"><a href="https://aumfunds.com" target="_blank">aumfunds.com</a></div>
+        </td>
+      </tr>
+      <tr>
+        <td class="support-icon-cell">
+          <div class="support-icon-box"><img src="https://firebasestorage.googleapis.com/v0/b/thinking-star-627.appspot.com/o/FIAMImages%2Fgroup_2108.png?alt=media&token=8b8173a9-5b51-490e-8969-42675a52f6a8" alt="AUM" style="width: 24px; height: 24px; object-fit: contain;"></div>
+        </td>
+        <td class="support-text-cell">
+          <span class="support-label">Response Time</span>
+          <div class="support-value">Within 24 Hours</div>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- ═══ DISCLAIMER ═══ -->
+  <div class="disclaimer">
+    <div class="disclaimer-title">Disclaimer</div>
+    <p class="disclaimer-text">
+      Mutual Fund investments are subject to market risks. Please read all scheme-related documents carefully before investing.
+      Past performance is not indicative of future returns. Specialised Investment Funds (SIFs) are subject to SEBI regulations
+      under the SIF framework. The minimum investment in a SIF scheme is ₹10,00,000/- (Rupees Ten Lakhs) per PAN. SIF investments
+      may involve higher risk including derivatives exposure, long-short strategies, and limited liquidity windows. Investors are advised
+      to consult their financial advisor and assess their risk appetite before investing. AUM Funds acts as a registered distributor
+      (ARN holder) and is not an investment adviser under SEBI (Investment Advisers) Regulations, 2013. This communication is for
+      information purposes only and does not constitute investment advice. NAV of the scheme will be applicable as per the cut-off
+      timings prescribed by SEBI/AMFI. Redemption proceeds are subject to exit load and applicable taxes including capital gains
+      tax as per prevailing tax laws. Please retain this communication for your records. This is a system-generated email — please
+      do not reply directly to this message.
+    </p>
+  </div>
+
+  <!-- ═══ FOOTER ═══ -->
+  <div class="footer">
+    <div class="footer-brand">AUM FUNDS</div>
+    <div class="divider-gold"></div>
+    <div class="footer-reg">
+      AMFI Registered Mutual Fund Distributor &nbsp;|&nbsp; ARN: ######<br>
+      Registered & Corporate Office: [Address Line], Mumbai, India
+    </div>
+    <div class="footer-links">
+      <a href="https://aumfunds.com/privacy-policy">Privacy Policy</a>
+      <a href="https://aumfunds.com/terms-conditions">Terms &amp; Conditions</a>
+      <a href="https://aumfunds.com/grievance">Grievance Redressal</a>
+      <a href="https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doRecognisedFvo=yes">SEBI SCORES</a>
+    </div>
+    <div class="divider-gold"></div>
+    <div class="footer-copy">
+      &copy; 2026 AUM Funds. All rights reserved.<br>
+      <span style="color:#2A3E60;">You received this email because you have an active investment account with AUM Funds.</span>
+    </div>
+  </div>
+
+</div><!-- end email-wrapper -->
+
+</body>
+</html>
